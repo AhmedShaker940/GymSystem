@@ -6,9 +6,9 @@ namespace MVC02.Contexts
 {
     public class GymDbContext : DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public GymDbContext(DbContextOptions<GymDbContext> options ):base(options)
         {
-            optionsBuilder.UseSqlServer("Server=.;Database=GymDb;Trusted_Connection=true;TrustServerCertificate=true");
+            
         }
         protected override void OnModelCreating(ModelBuilder modelBuilder) // Fluent API
         {
