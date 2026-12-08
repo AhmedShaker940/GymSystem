@@ -10,7 +10,8 @@ namespace MVC02.ViewModels.Plan
         public string Description { get; set; }
         [Display(Name = "Price (EGP)")]
         public decimal Price { get; set; }
-        [Range(1,365)]
+        [Range(1,365,ErrorMessage ="DurationDays Must Be Between 1 and 365")]
+        [Required(ErrorMessage ="Duration Days is Required")]
         public int DurationDays { get; set; }
     }
 }

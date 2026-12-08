@@ -1,7 +1,7 @@
 ﻿
 @model EditPlanViewModel
 @{
-    ViewData["Title"] = "Plans";
+    ViewData["Title"] = "Edit Plan";
 }
 
 <div class="page-head">
@@ -26,6 +26,8 @@
                 <label asp-for="Price"></label>
                 <div class="input-group-r">
                     <input asp-for="Price" type="number" step="0.01" min="0.01" class="input-r" />
+                    <span asp-validation-for="Price" class="text-danger"></span>
+
                     <span class="addon">EGP</span>
                 </div>
             </div>
@@ -33,6 +35,8 @@
                 <label asp-for="DurationDays"></label>
                 <div class="input-group-r">
                     <input asp-for="DurationDays" type="number" min="1" max="365" class="input-r" />
+                    <span asp-validation-for="DurationDays" class="text-danger"></span>
+
                     <span class="addon">days</span>
                 </div>
             </div>
@@ -49,3 +53,7 @@
         <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save plan</button>
     </div>
 </form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial"/>
+}
