@@ -24,13 +24,13 @@ namespace MVC02.Controllers
         #region Member Details
         public async Task<IActionResult> Details(int id, CancellationToken ct=default) 
         {
-            var result = await memberserice.GetAllMembersAsync(id, ct);
+            var result = await memberserice.GetMemberDetailsAsync(id, ct);
             if (result is null)
             {
                 TempData["ErrorMessage"] = "Member Not Found";
                 return RedirectToAction(nameof(Index));
             }
-            return View();
+            return View(result );
         }
 
 
