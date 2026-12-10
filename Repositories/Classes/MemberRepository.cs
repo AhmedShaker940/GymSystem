@@ -2,6 +2,7 @@
 using MVC02.Contexts;
 using MVC02.Entities;
 using MVC02.Repositories.Interfaces;
+using System.Linq.Expressions;
 
 namespace MVC02.Repositories.Classes
 {
@@ -14,6 +15,9 @@ namespace MVC02.Repositories.Classes
         {
             this.dbContext = dbContext;
         }
+
+        
+
         public async Task<IEnumerable<Member>> GetAllAsync(CancellationToken ct = default)
         {
             return await dbContext.Members.AsNoTracking().ToListAsync(ct);
@@ -22,6 +26,30 @@ namespace MVC02.Repositories.Classes
         public async Task<Member?> GetByIdAsync(int id, CancellationToken ct = default)
         {
             return await dbContext.Members.FindAsync(id, ct);
+        }
+        public async Task<int> AddAsync(Member entity, CancellationToken ct = default)
+        {
+            dbContext.Members.AddAsync(entity);
+            return await SaveAsync(ct);
+
+        }
+
+        private async Task<int> SaveAsync(CancellationToken ct = default)
+        {
+            try
+            {
+                return await dbContext.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                return 0;
+                Console.WriteLine(ex.Message);
+            }
+        }
+
+        public async Task<bool> CheckEmailPhoneAsync(Expression<Func<Member, bool>> exp, CancellationToken ct = default)
+        {
+            return await dbContext.Members.AnyAsync(exp, ct);
         }
     }
 }

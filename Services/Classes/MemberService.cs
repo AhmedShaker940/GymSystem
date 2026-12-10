@@ -1,4 +1,6 @@
-﻿using MVC02.Repositories.Interfaces;
+﻿using AutoMapper;
+using MVC02.Entities;
+using MVC02.Repositories.Interfaces;
 using MVC02.Services.Interfaces;
 using MVC02.ViewModels.Member;
 
@@ -7,24 +9,36 @@ namespace MVC02.Services.Classes
     public class MemberService : IMemberService
     {
         private readonly IMemberRepository memberrerpo;
+        private readonly IMapper mapper;
 
-        public MemberService(IMemberRepository memberrerpo)
+        //Inject AutoMapper
+        public MemberService(IMemberRepository memberrerpo, IMapper mapper)
         {
             this.memberrerpo = memberrerpo;
+            this.mapper = mapper;
         }
+
+        public async Task<bool> AddAsync(CreateMemberViewModel createMember, CancellationToken ct = default)
+        {
+            // Check Email And Phone
+            if(await memberrerpo.CheckEmailPhoneAsync(M => M.Email == createMember.Email))
+                return false;
+            if (await memberrerpo.CheckEmailPhoneAsync(M => M.Phone == createMember.Phone))
+                return false;
+            //Create Member
+           var member = mapper.Map<Member>(createMember);
+           var result = await memberrerpo.AddAsync(member,ct) > 0;
+           return result;
+
+        }
+
         public async Task<IEnumerable<MemberViewModel>> GetAllMembersAsync(CancellationToken ct = default)
         {
             var memebrs = await memberrerpo.GetAllAsync(ct);
 
-            var memberVM = memebrs.Select(x => new MemberViewModel() {
-            
-                Id = x.Id,
-                Name = x.Name,
-                Email= x.Email,
-                Phone = x.Phone,
-                Gender=x.Gender.ToString(),
+            //Auto Mapping
 
-            });
+            var memberVM = mapper.Map<IEnumerable<MemberViewModel>>(memebrs);
             return memberVM;
         }
 
