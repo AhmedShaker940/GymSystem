@@ -60,5 +60,35 @@ namespace MVC02.Services.Classes
             return memberVM;
 
         }
+
+        public async Task<UpdateMemberViewModel> GetMemberToUpdateAsync(int id, CancellationToken ct = default)
+        {
+           var member = await memberrerpo.GetFirstOrDefault(M=> M.Id == id,ct);
+           if (member is null)
+                return null;
+
+           var MemVM = mapper.Map<UpdateMemberViewModel>(member);
+
+            return MemVM;
+        }
+
+        public async Task<bool> UpdateMemberAsync(int id, UpdateMemberViewModel updateMember, CancellationToken ct = default)
+        {
+            //Get memebr
+            var member = await memberrerpo.GetFirstOrDefault(M=> M.Id == id ,ct);
+            if (member is null) return false;
+
+            //Check Email and Phone
+            if(await memberrerpo.CheckEmailPhoneAsync(M=> M.Email == updateMember.Email && M.Id != id))
+                return false;
+            if (await memberrerpo.CheckEmailPhoneAsync(M => M.Phone == updateMember.Phone && M.Id != id))
+                return false;
+            //Update
+            //UpdateMemberViewModel -> Member
+            mapper.Map(updateMember, member);
+
+            //UpdateAsync
+            return await memberrerpo.UpdateAsync() > 0;
+        }
     }
 }

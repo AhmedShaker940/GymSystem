@@ -22,6 +22,19 @@ namespace MVC02.Profiles
                     Country = src.City,
                     Street = src.Street,
                 }));
+            CreateMap<Member, UpdateMemberViewModel>()
+                .ForMember(D => D.BuildingNumber, opt => opt.MapFrom(S => S.Address.BuildingNumber))
+                .ForMember(D => D.City, opt => opt.MapFrom(S => S.Address.Country))
+                .ForMember(D => D.Street, opt => opt.MapFrom(S => S.Address.Street));
+            CreateMap<UpdateMemberViewModel, Member>()
+                .ForMember(M => M.Name, opt => opt.Ignore())
+                .AfterMap((S, D) =>
+                {
+                    D.Address.BuildingNumber = S.BuildingNumber;
+                    D.Address.Country = S.City;
+                    D.Address.Street = S.Street;
+                    D.UpdatedAt = DateTime.Now;
+                });
         }
     }
 }

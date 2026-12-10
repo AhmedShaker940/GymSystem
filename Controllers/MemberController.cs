@@ -62,6 +62,38 @@ namespace MVC02.Controllers
         }
 
         #endregion
+        #region Update Member
+
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id, CancellationToken ct = default)
+        {
+            var member = await memberserice.GetMemberToUpdateAsync (id, ct);
+            if(member is null)
+            {
+                TempData["ErrorMessage"] = "Member Not Found";
+                return RedirectToAction(nameof (Index));
+            }
+            return View(member);
+
+        }
+
+        [HttpPost]
+
+        public async Task<IActionResult> Edit(int id, UpdateMemberViewModel updateMember, CancellationToken ct =default)
+        {
+            if(!ModelState.IsValid) return View(updateMember);
+            var result = await memberserice.UpdateMemberAsync(id,updateMember, ct);
+            if (!result)
+            {
+                ModelState.AddModelError(string.Empty, "Failed to Update Member");
+                return View(updateMember);
+            }
+            TempData["SuccessMessage"] = "Member Updated Successfully";
+            return RedirectToAction(nameof(Index));
+
+        }
+
+        #endregion
 
     }
 }
