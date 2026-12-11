@@ -61,5 +61,11 @@ namespace MVC02.Repositories.Classes
         {
             return await SaveAsync(ct);
         }
+
+        public async Task<int> DeleteAsync(Member member , CancellationToken ct = default)
+        {
+            dbContext.Members.Remove(member);
+            return await SaveAsync(ct);
+        }
     }
 }

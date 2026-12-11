@@ -10,12 +10,16 @@ namespace MVC02.Services.Classes
     {
         private readonly IMemberRepository memberrerpo;
         private readonly IMapper mapper;
+        private readonly IMemberShipRepository membershipRep;
 
         //Inject AutoMapper
-        public MemberService(IMemberRepository memberrerpo, IMapper mapper)
+
+
+        public MemberService(IMemberRepository memberrerpo, IMapper mapper, IMemberShipRepository membershipRep)
         {
             this.memberrerpo = memberrerpo;
             this.mapper = mapper;
+            this.membershipRep = membershipRep;
         }
 
         public async Task<bool> AddAsync(CreateMemberViewModel createMember, CancellationToken ct = default)
@@ -29,6 +33,18 @@ namespace MVC02.Services.Classes
            var member = mapper.Map<Member>(createMember);
            var result = await memberrerpo.AddAsync(member,ct) > 0;
            return result;
+
+        }
+
+        public async Task<bool> DeleteMemberAsync(int id, CancellationToken ct = default)
+        {
+            var member = await memberrerpo.GetFirstOrDefault(M=>M.Id == id,ct);
+            if(member is null ) return false;
+
+            var flag = await membershipRep.AnyAsync(M=>M.MemberId == id&&M.EndDate>DateTime.Now,ct);
+            if (flag) return false;
+
+            return await memberrerpo.DeleteAsync(member, ct) > 0;
 
         }
 

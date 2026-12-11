@@ -95,5 +95,41 @@ namespace MVC02.Controllers
 
         #endregion
 
+        #region Delete Member 
+
+        [HttpGet]
+
+        public async Task<ActionResult> Delete(int id)
+        {
+            var memberVM = await memberserice.GetMemberDetailsAsync(id);
+            if(memberVM is null)
+            {
+                TempData["ErrorMessage"] = "Member Not Found";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(memberVM);
+        }
+
+        [HttpPost]
+
+        public async Task<IActionResult> Delete(int id,CancellationToken ct =default)
+        {
+            var result = await memberserice.DeleteMemberAsync(id);
+
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Member Deleted Successfully";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Can't Delete This Member";
+
+            }
+
+            return RedirectToAction(nameof(Index));
+        }
+
+        #endregion
+
     }
 }

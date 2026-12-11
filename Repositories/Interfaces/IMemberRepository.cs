@@ -10,6 +10,8 @@ namespace MVC02.Repositories.Interfaces
         Task<Member?> GetByIdAsync(int id, CancellationToken ct = default);
         Task<int> AddAsync(Member entity, CancellationToken ct=default);
 
+        Task<int> DeleteAsync(Member member, CancellationToken ct = default);
+
         Task<int> UpdateAsync(CancellationToken ct =default);
 
         Task<bool> CheckEmailPhoneAsync(Expression<Func<Member,bool>> exp, CancellationToken ct =default);
