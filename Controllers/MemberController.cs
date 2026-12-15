@@ -31,7 +31,7 @@ namespace MVC02.Controllers
                 TempData["ErrorMessage"] = "Member Not Found";
                 return RedirectToAction(nameof(Index));
             }
-            return View(result );
+            return View(result);
         }
 
 

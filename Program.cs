@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using MVC02.Contexts;
+using MVC02.DataSeeding;
 using MVC02.Profiles;
 using MVC02.Repositories.Classes;
 using MVC02.Repositories.Interfaces;
@@ -10,7 +11,7 @@ namespace MVC02
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -26,9 +27,11 @@ namespace MVC02
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
+            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
 
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
 
             builder.Services.AddAutoMapper(o =>
             {
@@ -37,6 +40,8 @@ namespace MVC02
 
             var app = builder.Build();
 
+            await app.MigrateAndSeed();
+            
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
