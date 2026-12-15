@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using MVC02.Entities;
 using MVC02.ViewModels.Member;
+using MVC02.ViewModels.MemberShip;
 
 namespace MVC02.Profiles
 {
@@ -9,6 +10,7 @@ namespace MVC02.Profiles
         public MappingProfile()
         {
             MemberMapping();
+            MemberShipMapping();
         }
 
         private void MemberMapping()
@@ -35,6 +37,19 @@ namespace MVC02.Profiles
                     D.Address.Street = S.Street;
                     D.UpdatedAt = DateTime.Now;
                 });
+
         }
+        private void MemberShipMapping()
+        {
+            CreateMap<MemberShip, MemberShipViewModel>()
+                .ForMember(D => D.MemberName, opt => opt.MapFrom(S => S.Member.Name))
+                .ForMember(D => D.PlanName, opt => opt.MapFrom(S => S.Plan.Name))
+                .ForMember(D => D.Status, opt => opt.MapFrom(S =>
+                    S.StartDate > DateTime.Now ? "Upcoming" :
+                    S.EndDate < DateTime.Now ? "Expired" : "Active"));
+            CreateMap<Member, MemberSelectListViewModel>();
+            CreateMap<Plan, PlanSelectListViewModel>();
+        }
+
     }
 }

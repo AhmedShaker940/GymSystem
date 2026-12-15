@@ -17,7 +17,7 @@ namespace MVC02.Services.Classes
         public async Task<IEnumerable<PlanViewModel>> GetPlansAsync(CancellationToken ct = default)
         {
 
-            var plans = await planRepo.GetPlansAsync();
+            var plans = await planRepo.GetPlansAsync(null);
 
             var planVM = plans.Select(P => new PlanViewModel()
             {

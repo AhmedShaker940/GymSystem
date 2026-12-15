@@ -8,14 +8,14 @@ namespace MVC02.Services.Classes
 {
     public class MemberService : IMemberService
     {
-        private readonly IMemberRepository memberrerpo;
+        private readonly IGenericRepository<Member> memberrerpo;
         private readonly IMapper mapper;
-        private readonly IMemberShipRepository membershipRep;
+        private readonly IGenericRepository<MemberShip> membershipRep;
 
         //Inject AutoMapper
 
 
-        public MemberService(IMemberRepository memberrerpo, IMapper mapper, IMemberShipRepository membershipRep)
+        public MemberService(IGenericRepository<Member> memberrerpo, IMapper mapper, IGenericRepository<MemberShip> membershipRep)
         {
             this.memberrerpo = memberrerpo;
             this.mapper = mapper;
