@@ -10,5 +10,8 @@ namespace MVC02.Services.Interfaces
 
         Task<bool> CreateMemberShipAsync(CreateMemberShipViewModel createMemberShip, CancellationToken ct = default);
 
+
+        Task<bool> CancelMemberShipAsync(int membershipId, CancellationToken ct = default);
+
     }
 }

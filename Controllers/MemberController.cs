@@ -7,10 +7,12 @@ namespace MVC02.Controllers
     public class MemberController : Controller
     {
         private readonly IMemberService memberserice;
+        private readonly IAttachmentService attachmentService;
 
-        public MemberController(IMemberService memberserice)
+        public MemberController(IMemberService memberserice,IAttachmentService attachmentService)
         {
             this.memberserice = memberserice;
+            this.attachmentService = attachmentService;
         }
         #region Get All Members
         public async Task<IActionResult> Index(CancellationToken ct =default)
@@ -127,6 +129,21 @@ namespace MVC02.Controllers
             }
 
             return RedirectToAction(nameof(Index));
+        }
+
+        #endregion
+
+        #region GetPhoto
+
+        [HttpGet]
+        public async Task<IActionResult> GetPhoto(int id, CancellationToken ct = default)
+        {
+            var photo = await memberserice.GetMemberPhotoAsync(id, ct);
+            if (string.IsNullOrEmpty(photo)) return NotFound();
+            var file = attachmentService.GetFile(photo, "MembersPhoto");
+            if (photo is null) return NotFound();
+            
+            return File(file.Value.stream, file.Value.ContentType);
         }
 
         #endregion

@@ -52,5 +52,25 @@ namespace MVC02.Controllers
         }
 
         #endregion
+
+
+        #region Cancel MemberShip
+
+        [HttpPost]
+        public async Task<IActionResult> Cancel(int id, CancellationToken ct = default)
+        {
+            var result = await memberShipService.CancelMemberShipAsync(id, ct);
+            if (result)
+            {
+                TempData["SuccessMessage"] = "Membership canceled successfully.";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Failed to cancel membership. Please try again.";
+            }
+            return RedirectToAction("Index");
+        }
+
+        #endregion
     }
 }

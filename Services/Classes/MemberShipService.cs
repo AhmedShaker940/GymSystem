@@ -21,6 +21,31 @@ namespace MVC02.Services.Classes
             this.planRepository = planRepository;
         }
 
+        public async Task<bool> CancelMemberShipAsync(int membershipId, CancellationToken ct = default)
+        {
+
+            var memberships = await memberShipRepository.GetFirstOrDefault(M => M.Id == membershipId && M.EndDate > DateTime.Now, ct);
+
+            if (memberships == null)
+                return false;
+            // Logic 
+            //Status = UpComing => Remove From Database
+            if (memberships.StartDate > DateTime.Now)
+            {
+                return await memberShipRepository.DeleteAsync(memberships, ct) > 0;
+            }
+            else
+            {
+                // Keep it 
+                memberships.EndDate = DateTime.Now;
+                memberships.UpdatedAt = DateTime.Now;
+                return await memberShipRepository.UpdateAsync(ct) > 0;
+
+            }
+
+
+        }
+
         public async Task<bool> CreateMemberShipAsync(CreateMemberShipViewModel createMemberShip, CancellationToken ct = default)
         {
             if (!await memberRepository.AnyAsync(M=> M.Id == createMemberShip.MemberId)) return false;
