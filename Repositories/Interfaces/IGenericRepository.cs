@@ -18,6 +18,7 @@ namespace MVC02.Repositories.Interfaces
         Task<TEntity?> GetFirstOrDefault(Expression<Func<TEntity, bool>> exp, CancellationToken ct = default);
         Task<bool> AnyAsync(Expression<Func<TEntity, bool>> expression, CancellationToken ct = default);
 
+        Task<int> CountAsync(Expression<Func<TEntity, bool>>? exp, CancellationToken ct = default);
 
     }
 }

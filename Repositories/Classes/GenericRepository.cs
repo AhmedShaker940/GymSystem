@@ -71,6 +71,12 @@ namespace MVC02.Repositories.Classes
                 return 0;
                 Console.WriteLine(ex.Message);
             }
-        } 
+        }
+
+        public async Task<int> CountAsync(Expression<Func<TEntity, bool>>? exp, CancellationToken ct = default)
+        {
+            return exp is null ? await dbContext.Set<TEntity>().CountAsync(ct)
+                : await dbContext.Set<TEntity>().CountAsync(exp, ct);
+        }
     }
 }

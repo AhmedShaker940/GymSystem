@@ -35,6 +35,7 @@ namespace MVC02
             builder.Services.AddScoped<IMemberShipService, MemberShipService>();
             builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             builder.Services.AddScoped<IAttachmentService, AttachmentService>();
+            builder.Services.AddScoped<IAnalyticalService, AnalyticalService>();
 
             builder.Services.AddAutoMapper(o =>
             {

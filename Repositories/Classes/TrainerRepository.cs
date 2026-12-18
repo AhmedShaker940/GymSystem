@@ -2,6 +2,7 @@
 using MVC02.Contexts;
 using MVC02.Entities;
 using MVC02.Repositories.Interfaces;
+using System.Linq.Expressions;
 
 namespace MVC02.Repositories.Classes
 {
@@ -73,6 +74,12 @@ namespace MVC02.Repositories.Classes
             context.Trainers.Remove(trainer);
             await context.SaveChangesAsync(ct);
             return true;
+        }
+
+        public Task<int> CountAsync(Expression<Func<Trainer, bool>>? exp, CancellationToken ct = default)
+        {
+            return exp is null ? context.Trainers.CountAsync(ct)
+                : context.Trainers.CountAsync(exp, ct);
         }
     }
 }

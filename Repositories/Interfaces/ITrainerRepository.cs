@@ -1,4 +1,5 @@
 ﻿using MVC02.Entities;
+using System.Linq.Expressions;
 
 namespace MVC02.Repositories.Interfaces
 {
@@ -14,5 +15,6 @@ namespace MVC02.Repositories.Interfaces
         Task UpdateAsync(Trainer trainer, CancellationToken ct = default);
         Task<bool> HasSessionsAsync(int id, CancellationToken ct = default);
         Task<bool> RemoveAsync(int id, CancellationToken ct = default);
+        Task<int> CountAsync(Expression<Func<Trainer, bool>>? exp, CancellationToken ct = default);
     }
 }
