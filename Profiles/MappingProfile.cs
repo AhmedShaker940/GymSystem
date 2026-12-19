@@ -2,6 +2,7 @@
 using MVC02.Entities;
 using MVC02.ViewModels.Member;
 using MVC02.ViewModels.MemberShip;
+using MVC02.ViewModels.Session;
 
 namespace MVC02.Profiles
 {
@@ -11,6 +12,8 @@ namespace MVC02.Profiles
         {
             MemberMapping();
             MemberShipMapping();
+            SessionMapping();
+
         }
 
         private void MemberMapping()
@@ -49,6 +52,15 @@ namespace MVC02.Profiles
                     S.EndDate < DateTime.Now ? "Expired" : "Active"));
             CreateMap<Member, MemberSelectListViewModel>();
             CreateMap<Plan, PlanSelectListViewModel>();
+        }
+
+        private void SessionMapping()
+        {
+            CreateMap<Session, SessionViewModel>()
+                .ForMember(D => D.TrainerName, opt => opt.MapFrom(S => S.Trainer.Name));
+
+            CreateMap<Session, UpdateSessionViewModel>();
+            CreateMap<Trainer, TrainerSelectViewModel>();
         }
 
     }
